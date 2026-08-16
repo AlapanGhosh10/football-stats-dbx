@@ -1,0 +1,32 @@
+  I want you to fetch the data from URLs mentioned below and create delta
+  tables on top of those csv and xls files. You can use Pandas to fetch data from
+  github and then use PySpark for rest of the work. here are the URLs :
+  [https://raw.githubusercontent.com/AlapanGhosh10/Dataset/refs/heads/main/games.csv,
+  https://raw.githubusercontent.com/AlapanGhosh10/Dataset/refs/heads/main/leagues.xls,
+  https://raw.githubusercontent.com/AlapanGhosh10/Dataset/refs/heads/main/players.xls,
+  https://raw.githubusercontent.com/AlapanGhosh10/Dataset/refs/heads/main/shots_part1.csv,
+  https://raw.githubusercontent.com/AlapanGhosh10/Dataset/refs/heads/main/shots_part2.csv,
+  https://raw.githubusercontent.com/AlapanGhosh10/Dataset/refs/heads/main/teams.xls]
+  Instead of making seperate tables for shots_part1 and shots_part2 merge them one.
+  I want you to create the tables inside dev_sdh_db catalog som schema.
+  Create a job named football_job and inside create a task named fetching_from_source for the notebook you create.
+  
+  Create a new schema in dev_sdh_db name it "cdh"
+  
+  Use "players" and "shots" table from dev_sdh_db.som schema and create one big table named "player_stats" in "cdh" schema.
+  Join "shots" to "players" once on shots.shooterID = players.playerID to get shooterName 
+  and another time on shots.assisterID = players.playerID to get assisterName. 
+  Create a pyspark notebook to do this. Then add it as a task named "players_task" in the "football_job" job.
+  
+  Use "leagues" and "games" table from dev_sdh_db.som schema and create one big table named "leagues_stats" in "cdh" schema.
+  Join "leagues" to "games" on leagueID. Create a pyspark notebook to do this. Then add it as a task named "leagues_task" in the "football_job" job.
+  
+    Create a new schema in dev_sdh_db name it "fdh"
+  
+Now I want to create one aggregated view combining "player_stats" and "leagues_stats". 
+Join "player_stats" and "leagues_stats" on gameID. Only keep records where shotResult = 'Goal'.
+Name the view as "players_league_stats_mv" in dev_sdh_db.fdh schema. Create a task for it named "stats_task" in the "football_job" job.
+   
+  
+  
+  
